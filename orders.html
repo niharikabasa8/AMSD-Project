@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order History</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+color:white;
+
+/* 🔥 BRIGHT BACKGROUND */
+background-image: url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+
+/* 🔥 LIGHT OVERLAY */
+.overlay{
+background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.3));
+min-height:100vh;
+}
+
+/* TITLE */
+h1{
+text-align:center;
+padding:20px;
+color:#00bfff;
+text-shadow:0 0 15px black;
+}
+
+/* CONTAINER */
+.container{
+display:flex;
+flex-wrap:wrap;
+gap:25px;
+justify-content:center;
+padding:20px;
+}
+
+/* 🔥 GLASS CARD */
+.card{
+background: rgba(255,255,255,0.1);
+backdrop-filter: blur(12px);
+padding:15px;
+width:260px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:180px;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+/* TEXT */
+.date{
+font-size:12px;
+color:#ddd;
+margin-bottom:10px;
+}
+
+/* REVIEWS */
+.review{
+background: rgba(0,0,0,0.5);
+padding:8px;
+margin-top:5px;
+border-radius:6px;
+font-size:13px;
+text-align:left;
+}
+
+.empty{
+text-align:center;
+font-size:22px;
+margin-top:50px;
+text-shadow:0 0 10px black;
+}
+.light-mode{
+  background:#f5f5f5;
+  color:black;
+}
+
+.light-mode .header{
+  background:white;
+  color:black;
+}
+
+.light-mode .product,
+.light-mode .card{
+  background:white;
+  color:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>📦 Order History</h1>
+
+<div class="container" id="orders"></div>
+
+</div>
+
+<script>
+
+    // 🌙 LOAD SAVED THEME (ALL PAGES)
+window.onload = function(){
+  let savedTheme = localStorage.getItem("theme");
+
+  if(savedTheme === "light"){
+    document.body.classList.add("light-mode");
+  }
+};
+    
+
+// 🔥 backup images
+var products=[
+{name:"iphone",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"},
+{name:"tshirt",img:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b"},
+{name:"running shoes",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff"},
+{name:"watch",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30"},
+{name:"football",img:"https://images.unsplash.com/photo-1517649763962-0c623066013b"},
+{name:"microwave",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c"}
+];
+
+let orders=JSON.parse(localStorage.getItem("orders"))||[];
+console.log(orders);
+let container=document.getElementById("orders");
+
+if(orders.length===0){
+container.innerHTML="<div class='empty'>No Orders Yet 😢</div>";
+}
+
+// 🔥 REMOVE DUPLICATES
+let map = new Map();
+orders.forEach(o=>{
+map.set(o.name, o);
+});
+let uniqueOrders = Array.from(map.values());
+
+// 🔥 IMAGE FIX
+function getImage(name, savedImage){
+
+// 1. saved image unte adhe use cheyyi
+if(savedImage && savedImage !== "undefined"){
+  return savedImage;
+}
+
+// 2. backup list check
+let p = products.find(x=>x.name.toLowerCase()===name.toLowerCase());
+if(p) return p.img;
+
+// 3. name based fallback
+let n = name.toLowerCase();
+
+if(n.includes("iphone")) return "images/iphone.jpg";
+if(n.includes("samsung")) return "images/samsung galaxy.jpg";
+if(n.includes("shirt")) return "images/t shirt.jpg";
+if(n.includes("jeans")) return "images/jeans.jpg";
+if(n.includes("shoes")) return "images/Running shoe.jpg";
+if(n.includes("watch")) return "images/watch.jpg";
+if(n.includes("football")) return "images/football.jpg";
+if(n.includes("basket")) return "images/basket ball.jpg";
+if(n.includes("microwave")) return "images/microwave.jpg";
+if(n.includes("blender")) return "images/blender.jpg";
+if(n.includes("lipstick")) return "images/lipstick.jpg";
+if(n.includes("perfume")) return "images/perfumee.jpg";
+if(n.includes("necklace")) return "images/necklace.jpg";
+if(n.includes("bracelet")) return "images/bracelite.jpg";
+if(n.includes("cap")) return "images/cap.jpg";
+if(n.includes("handbag")) return "images/handbag.jpg";
+if(n.includes("glass")) return "images/glasess.jpg";
+
+// 4. final fallback
+return "https://via.placeholder.com/150";
+}
+
+
+let p = products.find(x=>x.name.toLowerCase()===name.toLowerCase());
+
+if(p) return p.img;
+
+return "https://via.placeholder.com/150";
+
+
+// 🔥 DISPLAY
+uniqueOrders.forEach(o => {
+let img = getImage(o.name, o.img);
+
+container.innerHTML += `
+<div class="card">
+
+<img src="${img}" onerror="this.src='https://via.placeholder.com/150'">
+
+<h3>${o.name}</h3>
+
+<p>${o.price}</p>
+
+<p class="date">${o.date}</p>
+
+</div>
+`;
+
+});
+
+
+</script>
+
+</body>
+</html>

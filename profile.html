@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Profile</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1a1a1a;
+padding:30px;
+border-radius:10px;
+width:300px;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:6px;
+background:#333;
+color:white;
+}
+
+button{
+padding:10px;
+width:100%;
+background:#00bfff;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>👤 User Profile</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="text" id="email" placeholder="Enter Email">
+<input type="text" id="phone" placeholder="Enter Phone">
+
+<button onclick="save()">Save</button>
+
+</div>
+
+<script>
+
+document.getElementById("name").value=localStorage.getItem("userName")||"";
+document.getElementById("email").value=localStorage.getItem("userEmail")||"";
+document.getElementById("phone").value=localStorage.getItem("userPhone")||"";
+
+function save(){
+
+localStorage.setItem("userName",document.getElementById("name").value);
+localStorage.setItem("userEmail",document.getElementById("email").value);
+localStorage.setItem("userPhone",document.getElementById("phone").value);
+
+alert("Profile Saved ✅");
+
+}
+
+</script>
+
+</body>
+</html>

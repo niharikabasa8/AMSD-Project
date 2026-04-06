@@ -1,0 +1,500 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>SmartCart</title>
+
+<style>
+
+/* ===== BODY ===== */
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f1111;
+color:white;
+}
+
+/* ===== HEADER ===== */
+
+.header{
+background:#111;
+display:flex;
+align-items:center;
+padding:12px 20px;
+border-bottom:1px solid #333;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#00bfff;
+margin-right:40px;
+}
+
+/* ===== SEARCH BAR ===== */
+
+.search-bar{
+position:relative;
+flex:1;
+}
+
+.search-bar input{
+width:70%;
+padding:10px;
+border-radius:5px;
+border:none;
+background:#1a1a1a;
+color:white;
+outline:none;
+}
+
+.search-bar input::placeholder{
+color:#aaa;
+}
+
+/* ===== SEARCH SUGGESTIONS ===== */
+
+#suggestions{
+position:absolute;
+top:40px;
+background:#111;
+width:70%;
+border:1px solid #333;
+display:none;
+}
+
+.suggestion-item{
+padding:10px;
+cursor:pointer;
+border-bottom:1px solid #222;
+}
+
+.suggestion-item:hover{
+background:#222;
+}
+
+/* ===== NAV ===== */
+
+.nav{
+display:flex;
+gap:25px;
+font-weight:bold;
+margin-left:auto;
+}
+
+/* ===== CATEGORY BAR ===== */
+
+.categories{
+display:flex;
+justify-content:space-around;
+background:#161616;
+padding:15px;
+border-bottom:1px solid #333;
+}
+
+.cat{
+text-align:center;
+cursor:pointer;
+}
+
+.cat img{
+width:55px;
+}
+
+.cat p{
+font-size:14px;
+margin-top:5px;
+}
+
+/* ===== BANNER ===== */
+
+.banner img{
+width:100%;
+height:280px;
+object-fit:cover;
+}
+
+/* ===== PRODUCTS ===== */
+
+.section{
+padding:20px;
+}
+
+.products{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.product{
+background:#161616;
+padding:12px;
+width:180px;
+border-radius:8px;
+text-align:center;
+transition:0.3s;
+}
+
+.product:hover{
+transform:scale(1.05);
+box-shadow:0 0 10px #00bfff;
+}
+
+.product img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:5px;
+}
+
+.price{
+color:#00ff7f;
+font-weight:bold;
+}
+
+.btn{
+background:#00bfff;
+border:none;
+padding:7px 12px;
+border-radius:4px;
+cursor:pointer;
+color:black;
+margin-top:5px;
+}
+
+.btn:hover{
+background:#009acd;
+}
+
+/* ===== FOOTER ===== */
+
+.footer{
+text-align:center;
+padding:20px;
+background:#111;
+margin-top:30px;
+border-top:1px solid #333;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="logo">SmartCart</div>
+
+<div class="search-bar">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search products..."
+onkeyup="showSuggestions()">
+
+<div id="suggestions"></div>
+
+</div>
+
+<div class="nav">
+<div>Login</div>
+<div>Wishlist ❤️</div>
+<div>🛒 Cart</div>
+</div>
+
+</div>
+
+<!-- CATEGORY -->
+
+<div class="categories">
+
+<div class="cat">
+<img src="https://cdn-icons-png.flaticon.com/512/892/892458.png">
+<p>Clothes</p>
+</div>
+
+<div class="cat">
+<img src="https://cdn-icons-png.flaticon.com/512/1040/1040230.png">
+<p>Shoes</p>
+</div>
+
+<div class="cat">
+<img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png">
+<p>Electronics</p>
+</div>
+
+<div class="cat">
+<img src="https://cdn-icons-png.flaticon.com/512/2331/2331970.png">
+<p>Watches</p>
+</div>
+
+</div>
+
+<!-- BANNER -->
+
+<div class="banner">
+<img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae">
+</div>
+
+<!-- PRODUCTS -->
+
+<div class="section">
+
+<h2>Trending Products</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+<p>T Shirt</p>
+<p class="price">₹799</p>
+<button class="btn">Add Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+<p>Running Shoes</p>
+<p class="price">₹1999</p>
+<button class="btn">Add Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+<p>Smart Phone</p>
+<p class="price">₹15000</p>
+<button class="btn">Add Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+<p>Smart Watch</p>
+<p class="price">₹2500</p>
+<button class="btn">Add Cart</button>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 SmartCart
+</div>
+
+<script>
+
+/* PRODUCTS LIST */
+
+var items=[
+"Apple","AirPods","Adidas Shoes","Analog Watch","Android Phone",
+"Bag","Backpack","Bluetooth Earbuds",
+"Camera","Cap","Casual Shirt",
+"Denim Jacket","Digital Watch",
+"Earphones","Electric Kettle",
+"Fan","Formal Shoes",
+"Gaming Laptop","Gym Bag",
+"Hand Bag","Headphones",
+"Iphone","Iron Box",
+"Jacket","Jeans",
+"Keyboard","Kurti",
+"Laptop","Laptop Bag",
+"Mobile Phone","Mouse",
+"Necklace","Notebook",
+"Oven","Office Chair",
+"Power Bank","Phone Case",
+"Ring","Running Shoes",
+"Shoes","Shirt","Smart Phone","Smart Watch",
+"T Shirt","Travel Bag",
+"USB Cable","Umbrella",
+"Vacuum Cleaner",
+"Watch","Wallet",
+"Xbox Controller",
+"Yoga Mat",
+"Zip Jacket"
+];
+
+function showSuggestions(){
+
+var input=document.getElementById("searchInput").value.toLowerCase();
+var suggestionBox=document.getElementById("suggestions");
+
+suggestionBox.innerHTML="";
+
+items.forEach(function(item){
+
+if(item.toLowerCase().startsWith(input) && input!=""){
+
+var div=document.createElement("div");
+
+div.className="suggestion-item";
+
+div.innerHTML=item;
+
+div.onclick=function(){
+
+document.getElementById("searchInput").value=item;
+
+suggestionBox.innerHTML="";
+suggestionBox.style.display="none";
+
+};
+
+suggestionBox.appendChild(div);
+
+}
+
+});
+
+if(input==""){
+suggestionBox.style.display="none";
+}else{
+suggestionBox.style.display="block";
+}
+
+}
+/* CART STORAGE */
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+/* ADD TO CART */
+
+function addToCart(name, price, img){
+
+let item = cart.find(p => p.name === name);
+
+if(item){
+
+item.qty++;
+
+}else{
+
+cart.push({
+name:name,
+price:price,
+img:img,
+qty:1
+});
+
+}
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+alert("Added to Cart");
+
+}
+
+
+/* LOAD CART */
+
+function loadCart(){
+
+let cartItems = document.getElementById("cartItems");
+
+let total = 0;
+
+cartItems.innerHTML="";
+
+cart.forEach((item,index)=>{
+
+total += item.price * item.qty;
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<img src="${item.img}" width="80">
+
+<div>
+
+<h4>${item.name}</h4>
+
+<p>₹${item.price}</p>
+
+</div>
+
+<div>
+
+<button onclick="decreaseQty(${index})">-</button>
+
+${item.qty}
+
+<button onclick="increaseQty(${index})">+</button>
+
+</div>
+
+<button onclick="removeItem(${index})">Remove</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("totalPrice").innerText = total;
+
+}
+
+
+/* INCREASE */
+
+function increaseQty(i){
+
+cart[i].qty++;
+
+updateCart();
+
+}
+
+
+/* DECREASE */
+
+function decreaseQty(i){
+
+if(cart[i].qty > 1){
+
+cart[i].qty--;
+
+}else{
+
+cart.splice(i,1);
+
+}
+
+updateCart();
+
+}
+
+
+/* REMOVE */
+
+function removeItem(i){
+
+cart.splice(i,1);
+
+updateCart();
+
+}
+
+
+/* UPDATE CART */
+
+function updateCart(){
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+loadCart();
+
+}
+</script>
+
+</body>
+
+</html>
+```

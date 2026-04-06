@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SmartCart Cart</title>
+
+<style>
+body{
+  font-family:Arial;
+  background:#0f0f0f;
+  color:white;
+  margin:0;
+}
+
+h1{
+  text-align:center;
+  padding:20px;
+}
+
+.cart-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+;  justify-content:center;
+  padding:30px;
+}
+
+.card{
+  background:#1a1a1a;
+  padding:20px;
+  width:220px;
+  border-radius:8px;
+  text-align:center;
+}
+
+button{
+  background:red;
+  border:none;
+  padding:6px 12px;
+  color:white;
+  cursor:pointer;
+  border-radius:4px;
+  margin-top:10px;
+}
+
+.light-mode{
+  background:#f5f5f5;
+  color:black;
+}
+
+.light-mode .header{
+  background:white;
+  color:black;
+}
+
+.light-mode .product,
+.light-mode .card{
+  background:white;
+  color:black;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🛒 Your Cart</h1>
+<div style="text-align:center; margin-bottom:20px;">
+  <button onclick="goHome()" style="background:#ff0000; padding:10px 20px; border:none; border-radius:5px; color:white; cursor:pointer;">
+    🏠 Go to Home
+  </button>
+</div>
+
+<div id="cartItems" class="cart-container"></div>
+
+<script>
+
+  // 🌙 LOAD SAVED THEME (ALL PAGES)
+window.onload = function(){
+  let savedTheme = localStorage.getItem("theme");
+
+  if(savedTheme === "light"){
+    document.body.classList.add("light-mode");
+  }
+};
+// ===== CART DATA =====
+var cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ===== LOAD CART =====
+function loadCart(){
+  var container = document.getElementById("cartItems");
+  container.innerHTML = "";
+
+  if(cart.length === 0){
+    container.innerHTML = "<h2>Your Cart is Empty</h2>";
+    return;
+  }
+
+  cart.forEach(function(item, index){
+    var name = (typeof item === "object") ? item.name : item;
+
+
+
+    container.innerHTML += `
+      <div class="card">
+        <img src="${item.img || 'images/default.jpg'}" 
+     onerror="this.src='images/default.jpg'" 
+     style="width:100px; height:100px; object-fit:cover; border-radius:6px;">
+        <h3>${name}</h3>
+        <button onclick="removeItem(${index})">Remove</button>
+        <button onclick="buyNow('${name}')">Buy Now</button>
+      </div>
+    `;
+  });
+}
+
+// ===== REMOVE ITEM =====
+function removeItem(i){
+  cart.splice(i,1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  loadCart();
+}
+
+// ===== GO HOME =====
+function goHome(){
+  window.location.href = "index.html";
+}
+
+// ===== BUY NOW =====
+function buyNow(name){
+  var imageMap = {
+    "Lipstick": "images/lipstick.jpg",
+    "T-Shirt": "images/t shirt.jpg",
+    "Jeans": "images/jeans.jpg",
+    "Running Shoes": "images/Running shoe.jpg",
+    "Watch": "images/watch.jpg",
+    "Handbag": "images/handbag.jpg",
+    "Samsung Galaxy": "images/samsung galaxy.jpg"
+  };
+
+  var priceMap = {
+    "Lipstick": "₹1200",
+    "T-Shirt": "₹799",
+    "Jeans": "₹1200",
+    "Running Shoes": "₹1999",
+    "Watch": "₹2500",
+    "Handbag": "₹2200",
+    "Samsung Galaxy": "₹65000"
+  };
+
+  var img = imageMap[name] || "";
+  var price = priceMap[name] || "₹0";
+
+  localStorage.setItem("buyProduct", name);
+  localStorage.setItem("buyPrice", price);
+  localStorage.setItem("buyImage", img);
+
+  window.location.href = "checkout.html";
+}
+
+// ===== INIT =====
+loadCart();
+</script>
+
+</body>
+</html>

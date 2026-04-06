@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout - SmartCart</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    color:white;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)),
+    url("https://images.unsplash.com/photo-1607082349566-187342175e2f");
+    background-size:cover;
+    background-position:center;
+}
+
+.container{
+    max-width:700px;
+    margin:40px auto;
+    padding:25px;
+    border-radius:15px;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.6);
+}
+
+h2{
+    text-align:center;
+    color:#00bfff;
+}
+
+.product-box{
+    text-align:center;
+    margin-bottom:20px;
+}
+.product-box img{
+    width:220px;
+    height:220px;
+    border-radius:12px;
+    border:2px solid #00bfff;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:none;
+    border-radius:6px;
+    background:#222;
+    color:white;
+}
+
+.coupon-section{
+    margin-top:15px;
+    background:#111;
+    padding:15px;
+    border-radius:10px;
+}
+
+.coupon-box{
+    display:flex;
+    gap:10px;
+}
+
+.coupon-box input{
+    flex:1;
+}
+
+.coupon-msg{
+    margin-top:10px;
+    font-size:14px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    background:#00bfff;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#0095e0;
+}
+.light-mode{
+  background:#f5f5f5;
+  color:black;
+}
+
+.light-mode .header{
+  background:white;
+  color:black;
+}
+
+.light-mode .product,
+.light-mode .card{
+  background:white;
+  color:black;
+}
+</style>
+
+</head>
+<body>
+
+<!-- ===== ORDER SUMMARY ===== -->
+<div id="checkoutItem" style="text-align:center; padding:20px;"></div>
+
+<div class="container">
+
+<h2>Checkout</h2>
+
+<!-- PRODUCT -->
+<div class="product-box">
+    <img id="productImage">
+    <p id="productName"></p>
+    <p id="productPrice"></p>
+    <p id="productColor"></p>
+    <p id="productSize"></p>
+</div>
+
+<!-- ADDRESS -->
+<h3>Delivery Address</h3>
+<input type="text" id="name" placeholder="Full Name">
+<input type="text" id="phone" placeholder="Phone Number">
+<textarea id="address" placeholder="Full Address"></textarea>
+<input type="text" id="pincode" placeholder="Pincode">
+
+<!-- COUPON -->
+<div class="coupon-section">
+    <h3>Have a Coupon?</h3>
+    <div class="coupon-box">
+        <input type="text" id="couponInput" placeholder="Enter Coupon Code">
+        <button onclick="applyCoupon()">Apply</button>
+    </div>
+    <p id="couponMsg" class="coupon-msg"></p>
+</div>
+
+<!-- PAYMENT -->
+<h3>Payment Method</h3>
+<label><input type="radio" name="pay"> Online Payment</label><br>
+<label><input type="radio" name="pay"> Cash on Delivery</label><br><br>
+
+<div id="codOptions" style="display:none; background:#111; padding:15px; border-radius:10px; margin-top:10px;">
+  
+  <h4>Cash on Delivery Options</h4>
+
+  <label>
+    <input type="checkbox" id="confirmCOD"> Confirm Cash on Delivery
+  </label><br><br>
+
+  <input type="text" id="deliveryNote" placeholder="Any delivery instruction (optional)">
+
+</div>
+
+<button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+<script>
+    // 🌙 LOAD SAVED THEME (ALL PAGES)
+window.onload = function(){
+  let savedTheme = localStorage.getItem("theme");
+
+  if(savedTheme === "light"){
+    document.body.classList.add("light-mode");
+  }
+};
+// ===== GET PRODUCT DATA FROM LOCALSTORAGE =====
+let name=localStorage.getItem("buyProduct");
+let price=localStorage.getItem("buyPrice");
+let color=localStorage.getItem("buyColor");
+let size=localStorage.getItem("buySize");
+let image=localStorage.getItem("buyImage");
+if(!image || image === "null" || image === "undefined"){
+    image = "https://via.placeholder.com/150";
+}
+// SAFE DEFAULTS
+if(!image) image="images/samsung galaxy.jpg";
+if(!color) color="Selected";
+if(!size) size="M";
+
+// ===== DISPLAY PRODUCT IN BOTH SECTIONS =====
+document.getElementById("productName").innerHTML="Product: "+(name||"Item");
+document.getElementById("productPrice").innerHTML="Price: "+(price||"₹0");
+document.getElementById("productColor").innerHTML="Color: "+color;
+document.getElementById("productSize").innerHTML="Size: "+size;
+document.getElementById("productImage").src=image;
+
+// ===== DISPLAY ORDER SUMMARY =====
+let checkoutDiv = document.getElementById("checkoutItem");
+checkoutDiv.innerHTML = `
+  <h2>Order Summary</h2>
+  <img src="${image}" style="width:200px; height:200px; object-fit:cover; border-radius:8px;">
+  <h3>${name || "Item"}</h3>
+  <p><b>Price:</b> ${price || "₹0"}</p>
+  <p><b>Color:</b> ${color}</p>
+  <p><b>Size:</b> ${size}</p>
+`;
+
+// ===== PLACE ORDER =====
+function placeOrder(){
+
+    let pay=document.querySelector('input[name="pay"]:checked');
+    let uname=document.getElementById("name").value;
+    let phone=document.getElementById("phone").value;
+    let addr=document.getElementById("address").value;
+    let pin=document.getElementById("pincode").value;
+
+    if(!uname||!phone||!addr||!pin){
+        alert("Fill Address Details");
+        return;
+    }
+
+    if(!pay){
+        alert("Select Payment Method");
+        return;
+    }
+
+    // ✅ ORDER CREATE (FIRST CREATE)
+    let product = {
+        name: localStorage.getItem("buyProduct"),
+        price: localStorage.getItem("buyPrice"),
+        img: localStorage.getItem("buyImage"),
+        date: new Date().toLocaleString()
+    };
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    orders.push(product);
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    // 🔥 DEBUG
+    console.log("Saved Orders:", orders);
+
+    alert("Order Placed Successfully ✅");
+
+    // ✅ THEN REDIRECT BASED ON PAYMENT
+    if(pay.nextSibling.textContent.includes("Online")){
+        window.location.href="payment.html";
+    } else {
+        window.location.href="tracking.html";
+    }
+}
+
+// ===== COUPON LOGIC =====
+function applyCoupon(){
+    let code=document.getElementById("couponInput").value.trim();
+    let msg=document.getElementById("couponMsg");
+
+    let base=parseInt(price?.replace(/[^0-9]/g,''))||0;
+
+    if(code==="SAVE10"){
+        let newPrice=Math.floor(base*0.9);
+        document.getElementById("productPrice").innerHTML="Price: ₹"+newPrice;
+        msg.innerHTML="✅ 10% Discount Applied!";
+        msg.style.color="lightgreen";
+    }
+    else if(code==="SAVE20"){
+        let newPrice=Math.floor(base*0.8);
+        document.getElementById("productPrice").innerHTML="Price: ₹"+newPrice;
+        msg.innerHTML="🔥 20% Discount Applied!";
+        msg.style.color="orange";
+    }
+    else{
+        msg.innerHTML="❌ Invalid Coupon Code";
+        msg.style.color="red";
+    }
+}
+</script>
+
+</body>
+</html>

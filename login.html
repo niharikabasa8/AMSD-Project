@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ecommerce Login</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+/* Background Image */
+background-image:url("images/login.png");
+background-size:cover;
+background-position:center;
+}
+
+/* 🔥 RED DARK LOGIN BOX */
+.login-box{
+background: rgba(0,0,0,0.8);
+padding:40px;
+border-radius:12px;
+width:320px;
+text-align:center;
+
+/* RED GLOW */
+box-shadow: 0 0 25px rgba(255,0,0,0.7);
+
+backdrop-filter: blur(10px);
+}
+
+/* 🔥 RED HEADING */
+h2{
+margin-bottom:20px;
+color:red;
+letter-spacing:1px;
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:6px;
+border:none;
+background:#222;
+color:white;
+outline:none;
+}
+
+input::placeholder{
+color:#aaa;
+}
+
+/* 🔥 RED BUTTON */
+button{
+width:100%;
+padding:12px;
+background:red;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#cc0000;
+}
+
+</style>
+
+<script>
+
+function login(){
+
+var username=document.getElementById("username").value;
+var password=document.getElementById("password").value;
+
+if(username=="admin" && password=="1234")
+{
+alert("Login Successful");
+window.location.href="index.html";
+}
+else
+{
+alert("Invalid Username or Password");
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- optional remove cheyyachu -->
+<!-- <img src="images/login.png" width="400"> -->
+
+<div class="login-box">
+
+<h2>Ecommerce Login</h2>
+
+<input type="text" id="username" placeholder="Enter Username">
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+</body>
+</html>
